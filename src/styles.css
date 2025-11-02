@@ -1,0 +1,267 @@
+:root {
+  --bg: #0f1724;
+  --card: rgba(255, 255, 255, 0.04);
+  --accent: linear-gradient(135deg, #8ef7d1, #6dd3ff 40%, #c48bff 70%);
+  --glass: rgba(255, 255, 255, 0.03);
+  --muted: rgba(255, 255, 255, 0.65);
+}
+
+* {
+  box-sizing: border-box;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background: radial-gradient(1200px 600px at 10% 10%, rgba(110, 90, 255, 0.06), transparent), var(--bg);
+  color: #e6eef8;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 32px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent);
+  backdrop-filter: blur(6px);
+}
+
+.logo {
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: 0.6px
+}
+
+.logo span {
+  color: #7ef2c7;
+  margin-left: 8px
+}
+
+.layout {
+  display: flex;
+  gap: 20px;
+  padding: 24px;
+  flex: 1
+}
+
+.sidebar {
+  width: 260px
+}
+
+.panel {
+  background: var(--glass);
+  padding: 16px;
+  border-radius: 12px;
+  margin-bottom: 16px;
+  box-shadow: 0 6px 20px rgba(2, 6, 23, 0.6)
+}
+
+.panel h4 {
+  margin: 0 0 8px 0
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 13px
+}
+
+.btn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 8px 12px;
+  border-radius: 10px;
+  color: inherit;
+  cursor: pointer
+}
+
+.btn.ghost {
+  opacity: 0.8
+}
+
+.tags-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px
+}
+
+.chip {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  padding: 6px 10px;
+  border-radius: 999px;
+  cursor: pointer
+}
+
+.chip.active {
+  background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+  color: #061024
+}
+
+.main {
+  flex: 1
+}
+
+.editor-wrap {
+  margin-bottom: 16px
+}
+
+.editor input,
+.editor textarea,
+.panel input,
+.quick-add input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  background: transparent;
+  color: inherit;
+  margin-bottom: 8px
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+  align-items: center
+}
+
+.row.actions {
+  justify-content: flex-end;
+  margin-top: 8px
+}
+
+.task {
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+  margin-bottom: 12px;
+  align-items: flex-start;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  transition: transform .18s
+}
+
+.task:hover {
+  transform: translateY(-3px)
+}
+
+.check input {
+  display: none
+}
+
+.check span {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  vertical-align: middle
+}
+
+.check input:checked+span {
+  background: linear-gradient(90deg, #7ef2c7, #6dd3ff);
+  border: none
+}
+
+.task-body {
+  flex: 1
+}
+
+.task-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center
+}
+
+.task h3 {
+  margin: 0 0 6px 0
+}
+
+.desc {
+  margin: 0 0 8px 0;
+  color: var(--muted);
+  font-size: 14px
+}
+
+.tag {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  margin-right: 6px;
+  font-size: 13px
+}
+
+.task-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px
+}
+
+.right {
+  display: flex;
+  gap: 8px;
+  align-items: center
+}
+
+.link {
+  background: none;
+  border: none;
+  color: var(--muted);
+  cursor: pointer
+}
+
+.link.danger {
+  color: #ff6b6b
+}
+
+.empty {
+  padding: 24px;
+  text-align: center;
+  color: var(--muted);
+  background: var(--card);
+  border-radius: 12px
+}
+
+.footer {
+  padding: 12px 24px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px
+}
+
+.prio.high {
+  color: #ffb3b3;
+  margin-left: 8px
+}
+
+.prio.med {
+  color: #ffd9a8;
+  margin-left: 8px
+}
+
+.quick-add {
+  display: flex;
+  gap: 8px;
+  align-items: center
+}
+
+@media (max-width:900px) {
+  .layout {
+    flex-direction: column
+  }
+
+  .sidebar {
+    width: 100%
+  }
+}
